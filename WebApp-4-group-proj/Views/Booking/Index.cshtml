@@ -1,0 +1,53 @@
+﻿@model IEnumerable<WebApp_4_group_proj.Models.Booking>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.id)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.flightId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.passengerId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.bookingTime)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.id)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.flightId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.passengerId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.bookingTime)
+            </td>
+            <td>
+                @Html.ActionLink("Edit", "Edit", new { id = item.id }) |
+                    @Html.ActionLink("Details", "Details", new { id = item.id }) |
+                    @Html.ActionLink("Delete", "Delete", new { id = item.id })
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

@@ -1,0 +1,53 @@
+﻿@model WebApp_4_group_proj.Models.Flight
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>Flight</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="flightNumber" class="control-label"></label>
+                <input asp-for="flightNumber" class="form-control" />
+                <span asp-validation-for="flightNumber" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="origin" class="control-label"></label>
+                <input asp-for="origin" class="form-control" />
+                <span asp-validation-for="origin" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="destination" class="control-label"></label>
+                <input asp-for="destination" class="form-control" />
+                <span asp-validation-for="destination" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="departureTime" class="control-label"></label>
+                <input asp-for="departureTime" class="form-control" />
+                <span asp-validation-for="departureTime" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="arrivalTime" class="control-label"></label>
+                <input asp-for="arrivalTime" class="form-control" />
+                <span asp-validation-for="arrivalTime" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
